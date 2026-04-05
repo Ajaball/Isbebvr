@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قارنها - دليلك المالي الأذكى</title>
+    <!-- استدعاء خطوط جوجل (Cairo) للحصول على خط عربي راقي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- استدعاء أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a', // أزرق داكن راقي
+                        secondary: '#d97706', // ذهبي جذاب
+                        accent: '#3b82f6',
+                        lightbg: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تأثيرات حركية مخصصة */
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* تصميم شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1e40af; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- شريط التنقل (Navbar) -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigate('home')">
+                        <i class="fa-solid fa-scale-balanced text-secondary text-3xl ml-2"></i>
+                        <span class="font-bold text-3xl text-primary">قارنها</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-reverse space-x-8">
+                    <button onclick="navigate('home')" class="text-gray-600 hover:text-primary font-semibold transition">الرئيسية</button>
+                    <button onclick="navigate('compare')" class="text-gray-600 hover:text-primary font-semibold transition">المقارنة</button>
+                    <button onclick="navigate('advisor')" class="text-gray-600 hover:text-primary font-semibold transition">المستشار الذكي</button>
+                    <button onclick="navigate('team')" class="text-gray-600 hover:text-primary font-semibold transition">فريق العمل</button>
+                </div>
+                <!-- قائمة الجوال -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- قائمة الجوال المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="navigate('home'); toggleMobileMenu()" class="block w-full text-right px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">الرئيسية</button>
+                <button onclick="navigate('compare'); toggleMobileMenu()" class="block w-full text-right px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">المقارنة</button>
+                <button onclick="navigate('advisor'); toggleMobileMenu()" class="block w-full text-right px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">المستشار الذكي</button>
+                <button onclick="navigate('team'); toggleMobileMenu()" class="block w-full text-right px-3 py-2 text-base font-medium text-gray-700 hover:text-primary hover:bg-gray-50">فريق العمل</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow flex flex-col">
+        
+        <!-- ================= قسم الرئيسية ================= -->
+        <section id="home" class="flex-grow flex flex-col justify-center section-page fade-in">
+            <div class="relative bg-primary overflow-hidden">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Finance" class="w-full h-full object-cover opacity-20">
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center lg:py-32 text-white">
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-md">
+                        خيارك المالي الأفضل، <span class="text-secondary">في مكان واحد!</span>
+                    </h1>
+                    <p class="mt-4 text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto mb-10">
+                        موقع "قارنها" يساعدك على مقارنة القروض، البطاقات، والحسابات البنكية بسهولة. لا تضيع وقتك، نحن نختار لك الأفضل بناءً على احتياجك.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onclick="navigate('advisor')" class="bg-secondary hover:bg-yellow-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg transition transform hover:-translate-y-1">
+                            <i class="fa-solid fa-wand-magic-sparkles ml-2"></i> المستشار الذكي (اقتراح الأفضل)
+                        </button>
+                        <button onclick="navigate('compare')" class="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg shadow-lg transition transform hover:-translate-y-1">
+                            <i class="fa-solid fa-code-compare ml-2"></i> ابدأ المقارنة يدوياً
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المميزات -->
+            <div class="py-16 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="p-6">
+                            <div class="w-16 h-16 mx-auto bg-blue-100 text-primary rounded-full flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">مقارنة سريعة</h3>
+                            <p class="text-gray-600">جدول واضح ومباشر يوضح لك الفروقات والمميزات بين أي خدمتين ماليتين.</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="w-16 h-16 mx-auto bg-yellow-100 text-secondary rounded-full flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-bullseye"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">توصية مخصصة</h3>
+                            <p class="text-gray-600">أدخل راتبك واحتياجك، وسيقوم نظامنا الذكي باقتراح أفضل خيار مالي يناسب وضعك.</p>
+                        </div>
+                        <div class="p-6">
+                            <div class="w-16 h-16 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">تقييمات شفافة</h3>
+                            <p class="text-gray-600">اعتمد على تقييمات وتجارب المستخدمين الآخرين لضمان اختيارك للخدمة الأفضل.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= قسم المقارنة ================= -->
+        <section id="compare" class="hidden py-12 px-4 max-w-7xl mx-auto w-full fade-in">
+            <h2 class="text-3xl font-bold text-center text-primary mb-2">قارن بين الخدمات</h2>
+            <p class="text-center text-gray-500 mb-8">اختر الفئة، ثم حدد خدمتين كحد أقصى للمقارنة بينهما</p>
+
+            <!-- التبويبات -->
+            <div class="flex justify-center space-x-reverse space-x-4 mb-8">
+                <button onclick="setCompareTab('cards')" id="tab-cards" class="tab-btn active-tab bg-primary text-white px-6 py-2 rounded-full font-semibold shadow transition">البطاقات</button>
+                <button onclick="setCompareTab('loans')" id="tab-loans" class="tab-btn bg-white text-gray-600 hover:bg-gray-100 px-6 py-2 rounded-full font-semibold shadow transition">القروض</button>
+                <button onclick="setCompareTab('accounts')" id="tab-accounts" class="tab-btn bg-white text-gray-600 hover:bg-gray-100 px-6 py-2 rounded-full font-semibold shadow transition">الحسابات</button>
+            </div>
+
+            <!-- شبكة العناصر -->
+            <div id="items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- يتم تعبئة العناصر هنا بواسطة الجافاسكربت -->
+            </div>
+
+            <!-- زر تنفيذ المقارنة -->
+            <div class="text-center">
+                <button onclick="executeComparison()" id="btn-compare-action" class="bg-gray-400 text-white px-10 py-3 rounded-full font-bold text-lg shadow-md cursor-not-allowed transition" disabled>
+                    قارن الآن (<span id="selected-count">0</span>/2)
+                </button>
+            </div>
+
+            <!-- جدول المقارنة (مخفي افتراضياً) -->
+            <div id="comparison-result" class="hidden mt-12 bg-white rounded-2xl shadow-xl overflow-hidden fade-in">
+                <div class="bg-primary text-white py-4 px-6 flex justify-between items-center">
+                    <h3 class="text-xl font-bold">نتيجة المقارنة</h3>
+                    <button onclick="closeComparison()" class="text-white hover:text-red-300"><i class="fa-solid fa-xmark text-2xl"></i></button>
+                </div>
+                <div class="overflow-x-auto p-6" id="comparison-table-container">
+                    <!-- يتم رسم الجدول هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= قسم المستشار الذكي ================= -->
+        <section id="advisor" class="hidden py-12 px-4 max-w-4xl mx-auto w-full fade-in">
+            <div class="glass-card rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-secondary opacity-10 rounded-full -mr-10 -mt-10"></div>
+                <div class="absolute bottom-0 left-0 w-40 h-40 bg-primary opacity-10 rounded-full -ml-10 -mb-10"></div>
+                
+                <h2 class="text-3xl font-bold text-center text-primary mb-2 relative z-10"><i class="fa-solid fa-robot text-secondary ml-2"></i> المستشار المالي الذكي</h2>
+                <p class="text-center text-gray-600 mb-8 relative z-10">أدخل بياناتك وسنقترح عليك الخدمة التي تناسبك تماماً</p>
+
+                <form id="advisor-form" onsubmit="getRecommendation(event)" class="space-y-6 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- الراتب -->
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">الدخل الشهري (ريال)</label>
+                            <input type="number" id="user-salary" required min="2000" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition" placeholder="مثال: 8000">
+                        </div>
+                        <!-- المهنة -->
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">الحالة الوظيفية</label>
+                            <select id="user-job" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                                <option value="" disabled selected>اختر حالتك الوظيفية...</option>
+                                <option value="gov">موظف حكومي</option>
+                                <option value="private">موظف قطاع خاص</option>
+                                <option value="student">طالب جامعي</option>
+                                <option value="freelancer">عمل حر / بدون وظيفة</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- الخدمة المطلوبة -->
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">ما هو هدفك أو الخدمة التي تبحث عنها؟</label>
+                        <select id="user-goal" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition">
+                            <option value="" disabled selected>ما الذي تحتاجه...</option>
+                            <option value="car">شراء سيارة</option>
+                            <option value="home">بناء / شراء منزل</option>
+                            <option value="travel">السفر والسياحة</option>
+                            <option value="save">توفير وحفظ الأموال</option>
+                            <option value="daily">حساب للاستخدام اليومي والمصروفات</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-primary hover:bg-blue-900 text-white font-bold py-4 rounded-xl shadow-lg transition transform hover:-translate-y-1 text-lg">
+                        احصل على التوصية <i class="fa-solid fa-arrow-left mr-2"></i>
+                    </button>
+                </form>
+
+                <!-- نتيجة التوصية -->
+                <div id="recommendation-result" class="hidden mt-8 p-6 bg-green-50 border-2 border-green-200 rounded-2xl fade-in">
+                    <!-- سيتم حقن النتيجة هنا -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= قسم فريق العمل ================= -->
+        <section id="team" class="hidden py-16 px-4 max-w-7xl mx-auto w-full fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-primary mb-2">فريق عمل "قارنها"</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">نفخر بتقديم هذا العمل الذي تم تصميمه وبرمجته بأيدي المبدعات:</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6">
+                <!-- بطاقات الفريق -->
+                <div class="bg-white px-8 py-6 rounded-2xl shadow-md border-t-4 border-primary text-center w-64 hover:shadow-xl transition">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800">ريماس إبراهيم المرحبي</h3>
+                </div>
+                
+                <div class="bg-white px-8 py-6 rounded-2xl shadow-md border-t-4 border-secondary text-center w-64 hover:shadow-xl transition">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4 text-secondary text-2xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800">روابي هميل الخثعمي</h3>
+                </div>
+
+                <div class="bg-white px-8 py-6 rounded-2xl shadow-md border-t-4 border-primary text-center w-64 hover:shadow-xl transition">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800">الجوري يوسف السلولي</h3>
+                </div>
+
+                <div class="bg-white px-8 py-6 rounded-2xl shadow-md border-t-4 border-secondary text-center w-64 hover:shadow-xl transition">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4 text-secondary text-2xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800">ريناد عبدالله الشهراني</h3>
+                </div>
+
+                <div class="bg-white px-8 py-6 rounded-2xl shadow-md border-t-4 border-primary text-center w-64 hover:shadow-xl transition">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800">ليان حسن الشهراني</h3>
+                </div>
+
+                <div class="bg-white px-8 py-6 rounded-2xl shadow-md border-t-4 border-secondary text-center w-64 hover:shadow-xl transition">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4 text-secondary text-2xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800">هاجر محمد الشهراني</h3>
+                </div>
+
+                <div class="bg-white px-8 py-6 rounded-2xl shadow-md border-t-4 border-primary text-center w-64 hover:shadow-xl transition">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 text-primary text-2xl">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-800">وجد مبارك المنبهي</h3>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="bg-gray-900 text-white py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center mb-4">
+                <i class="fa-solid fa-scale-balanced text-secondary text-2xl ml-2"></i>
+                <span class="font-bold text-2xl">قارنها</span>
+            </div>
+            <p class="text-gray-400 mb-2">الموقع الأول لمقارنة الخدمات المالية بسهولة وذكاء.</p>
+            <p class="text-sm text-gray-500">© 2024 جميع الحقوق محفوظة لمشروع "قارنها". تم التنفيذ بواسطة فريق المبدعات.</p>
+        </div>
+    </footer>
+
+    <!-- سكربت الجافاسكربت -->
+    <script>
+        // --- البيانات الوهمية للخدمات (Mock Data) ---
+        const database = {
+            cards: [
+                { id: 'c1', name: 'بطاقة السفر بلس', bank: 'بنك الراجحي', type: 'مسبقة الدفع', fees: '115 ريال/سنوياً', cashback: '0.5%', travel_miles: 'عالي', features: ['دخول صالات كبار الشخصيات', 'أسعار صرف تنافسية لـ 30 عملة'], pros: 'ممتازة للمسافرين', cons: 'رسوم إصدار' },
+                { id: 'c2', name: 'بطاقة الفرسان', bank: 'البنك الأهلي', type: 'ائتمانية', fees: '300 ريال/سنوياً', cashback: '0%', travel_miles: 'مرتفع جداً', features: ['أميال مجانية ترحيبية', 'تأمين سفر مجاني'], pros: 'أميال طيران سريعة', cons: 'رسوم سنوية مرتفعة' },
+                { id: 'c3', name: 'بطاقة كاش باك', bank: 'بنك الرياض', type: 'ائتمانية', fees: 'بدون رسوم مدى الحياة', cashback: 'حتى 10%', travel_miles: 'لا يوجد', features: ['استرداد نقدي فوري', 'عروض مطاعم'], pros: 'بدون رسوم، كاش باك ممتاز', cons: 'هامش ربح مرتفع عند التأخير' },
+                { id: 'c4', name: 'بطاقة الإنماء سيجنتشر', bank: 'مصرف الإنماء', type: 'ائتمانية', fees: '500 ريال', cashback: '1%', travel_miles: 'متوسط', features: ['عروض حصرية', 'تأمين طبي للسفر'], pros: 'خدمات راقية', cons: 'تتطلب راتب عالي' }
+            ],
+            loans: [
+                { id: 'l1', name: 'تمويل شخصي', bank: 'بنك الراجحي', apr: '2.92%', max_amount: '2.5 مليون ريال', duration: 'حتى 60 شهر', features: ['إعفاء في حالة الوفاة', 'موافقة فورية'], pros: 'هامش ربح تنافسي', cons: 'رسوم إدارية 1%' },
+                { id: 'l2', name: 'التمويل التأجيري للسيارات', bank: 'البنك الأهلي', apr: '4.50%', max_amount: '500 ألف ريال', duration: 'حتى 60 شهر', features: ['بدون دفعة أولى', 'تأمين شامل'], pros: 'موافقات سريعة للسيارات', cons: 'شروط تأمين صارمة' },
+                { id: 'l3', name: 'التمويل العقاري (بناء)', bank: 'بنك الرياض', apr: '3.10%', max_amount: '5 مليون ريال', duration: 'حتى 30 سنة', features: ['فترة سماح', 'دعم صندوق التنمية'], pros: 'مرونة في الدفعات', cons: 'إجراءات طويلة' }
+            ],
+            accounts: [
+                { id: 'a1', name: 'حساب المليونير', bank: 'بنك الراجحي', min_balance: 'لا يوجد', fees: 'بدون رسوم', benefits: ['سحوبات على جوائز مليونية', 'بطاقة مدى مجانية'], pros: 'فرصة للفوز بجوائز', cons: 'لا توجد عوائد سنوية' },
+                { id: 'a2', name: 'حساب الادخار', bank: 'البنك الأهلي', min_balance: '5000 ريال', fees: 'مجاني', benefits: ['عوائد متوافقة مع الشريعة', 'سهولة السحب'], pros: 'تنمية الأموال', cons: 'يخصم رسوم إذا قل الرصيد' },
+                { id: 'a3', name: 'حساب الشباب/الطلاب', bank: 'مصرف الإنماء', min_balance: 'لا يوجد', fees: 'مجاني', benefits: ['خصومات للطلاب', 'تطبيق عصري'], pros: 'مثالي للطلاب', cons: 'حدود تحويل يومية أقل' }
+            ]
+        };
+
+        // --- حالة التطبيق ---
+        let currentCategory = 'cards';
+        let selectedItems = [];
+
+        // --- دوال التنقل ---
+        function navigate(sectionId) {
+            document.querySelectorAll('.section-page, section:not(.hidden)').forEach(sec => {
+                if(sec.id !== sectionId) sec.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            window.scrollTo(0,0);
+        }
+
+        // قائمة الجوال
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+        // --- دوال قسم المقارنة ---
+        function setCompareTab(category) {
+            currentCategory = category;
+            selectedItems = []; // إعادة تعيين التحديد
+            updateCompareButtonState();
+            
+            // تحديث أزرار التبويبات (UI)
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white', 'active-tab');
+                btn.classList.add('bg-white', 'text-gray-600');
+            });
+            const activeBtn = document.getElementById(`tab-${category}`);
+            activeBtn.classList.remove('bg-white', 'text-gray-600');
+            activeBtn.classList.add('bg-primary', 'text-white', 'active-tab');
+
+            // إخفاء جدول النتائج إذا كان مفتوحاً
+            closeComparison();
+
+            renderItemsGrid();
+        }
+
+        function renderItemsGrid() {
+            const grid = document.getElementById('items-grid');
+            grid.innerHTML = '';
+            
+            const items = database[currentCategory];
+            items.forEach(item => {
+                const isSelected = selectedItems.includes(item.id);
+                let icon = currentCategory === 'cards' ? 'fa-credit-card' : (currentCategory === 'loans' ? 'fa-money-bill-wave' : 'fa-piggy-bank');
+                
+                const cardHtml = `
+                    <div class="bg-white rounded-2xl shadow-sm border-2 ${isSelected ? 'border-secondary' : 'border-gray-100'} p-6 transition hover:shadow-md cursor-pointer" onclick="toggleSelection('${item.id}')">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 bg-blue-50 text-primary rounded-lg flex items-center justify-center text-xl">
+                                <i class="fa-solid ${icon}"></i>
+                            </div>
+                            <input type="checkbox" ${isSelected ? 'checked' : ''} class="w-6 h-6 text-secondary bg-gray-100 border-gray-300 rounded focus:ring-secondary cursor-pointer pointer-events-none">
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">${item.name}</h3>
+                        <p class="text-gray-500 text-sm mb-4"><i class="fa-solid fa-building-columns ml-1"></i> ${item.bank}</p>
+                        
+                        <div class="text-sm text-gray-600">
+                            ${currentCategory === 'cards' ? `<strong>الرسوم:</strong> ${item.fees}` : ''}
+                            ${currentCategory === 'loans' ? `<strong>الهامش:</strong> ${item.apr}` : ''}
+                            ${currentCategory === 'accounts' ? `<strong>المميزات:</strong> ${item.benefits[0]}` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHtml;
+            });
+        }
+
+        function toggleSelection(id) {
+            const index = selectedItems.indexOf(id);
+            if (index > -1) {
+                selectedItems.splice(index, 1); // إزالة
+            } else {
+                if (selectedItems.length < 2) {
+                    selectedItems.push(id); // إضافة
+                } else {
+                    // يمكن إظهار تنبيه لطيف هنا، لكن سنكتفي بعدم التحديد
+                    return;
+                }
+            }
+            renderItemsGrid();
+            updateCompareButtonState();
+        }
+
+        function updateCompareButtonState() {
+            const btn = document.getElementById('btn-compare-action');
+            document.getElementById('selected-count').innerText = selectedItems.length;
+            
+            if (selectedItems.length === 2) {
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.add('bg-secondary', 'hover:bg-yellow-600');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.remove('bg-secondary', 'hover:bg-yellow-600');
+            }
+        }
+
+        function executeComparison() {
+            if (selectedItems.length !== 2) return;
+            
+            const item1 = database[currentCategory].find(i => i.id === selectedItems[0]);
+            const item2 = database[currentCategory].find(i => i.id === selectedItems[1]);
+            
+            const container = document.getElementById('comparison-table-container');
+            let tableHTML = `<table class="min-w-full divide-y divide-gray-200 border">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-right text-sm font-bold text-gray-500 uppercase">الميزة / الخاصية</th>
+                        <th class="px-6 py-3 text-right text-xl font-bold text-primary w-2/5">${item1.name} <br><span class="text-sm text-gray-500 font-normal">${item1.bank}</span></th>
+                        <th class="px-6 py-3 text-right text-xl font-bold text-primary w-2/5">${item2.name} <br><span class="text-sm text-gray-500 font-normal">${item2.bank}</span></th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">`;
+
+            // بناء الصفوف بناءً على الفئة
+            if (currentCategory === 'cards') {
+                tableHTML += buildRow('النوع', item1.type, item2.type);
+                tableHTML += buildRow('الرسوم السنوية', item1.fees, item2.fees);
+                tableHTML += buildRow('الكاش باك', item1.cashback, item2.cashback);
+                tableHTML += buildRow('أميال السفر', item1.travel_miles, item2.travel_miles);
+                tableHTML += buildRow('أهم المميزات', item1.features.join(' + '), item2.features.join(' + '));
+            } else if (currentCategory === 'loans') {
+                tableHTML += buildRow('نسبة الفائدة (APR)', item1.apr, item2.apr);
+                tableHTML += buildRow('الحد الأقصى', item1.max_amount, item2.max_amount);
+                tableHTML += buildRow('فترة السداد', item1.duration, item2.duration);
+                tableHTML += buildRow('المميزات', item1.features.join('، '), item2.features.join('، '));
+            } else if (currentCategory === 'accounts') {
+                tableHTML += buildRow('الحد الأدنى للرصيد', item1.min_balance, item2.min_balance);
+                tableHTML += buildRow('الرسوم', item1.fees, item2.fees);
+                tableHTML += buildRow('أبرز الفوائد', item1.benefits.join('، '), item2.benefits.join('، '));
+            }
+
+            // الايجابيات والسلبيات (عامة)
+            tableHTML += `
+                <tr class="bg-green-50">
+                    <td class="px-6 py-4 font-bold text-gray-800"><i class="fa-solid fa-thumbs-up text-green-500 ml-2"></i> الإيجابيات</td>
+                    <td class="px-6 py-4 text-gray-700">${item1.pros}</td>
+                    <td class="px-6 py-4 text-gray-700">${item2.pros}</td>
+                </tr>
+                <tr class="bg-red-50">
+                    <td class="px-6 py-4 font-bold text-gray-800"><i class="fa-solid fa-thumbs-down text-red-500 ml-2"></i> السلبيات</td>
+                    <td class="px-6 py-4 text-gray-700">${item1.cons}</td>
+                    <td class="px-6 py-4 text-gray-700">${item2.cons}</td>
+                </tr>
+            `;
+
+            tableHTML += `</tbody></table>`;
+            container.innerHTML = tableHTML;
+            
+            document.getElementById('comparison-result').classList.remove('hidden');
+            // التمرير إلى النتيجة
+            document.getElementById('comparison-result').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function buildRow(title, val1, val2) {
+            return `<tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-800">${title}</td>
+                <td class="px-6 py-4 text-sm text-gray-700">${val1}</td>
+                <td class="px-6 py-4 text-sm text-gray-700">${val2}</td>
+            </tr>`;
+        }
+
+        function closeComparison() {
+            document.getElementById('comparison-result').classList.add('hidden');
+        }
+
+
+        // --- دوال المستشار الذكي ---
+        function getRecommendation(e) {
+            e.preventDefault();
+            const salary = parseInt(document.getElementById('user-salary').value);
+            const job = document.getElementById('user-job').value;
+            const goal = document.getElementById('user-goal').value;
+
+            let recTitle = "";
+            let recDesc = "";
+            let recIcon = "";
+
+            // منطق التوصية البسيط المبني على المدخلات
+            if (goal === 'car') {
+                recTitle = "التمويل التأجيري للسيارات - البنك الأهلي";
+                recDesc = "بناءً على طلبك لشراء سيارة، نقترح هذا التمويل لسرعة الموافقة ولأنه قد لا يتطلب دفعة أولى بناءً على راتبك.";
+                recIcon = "fa-car";
+            } else if (goal === 'home' && salary >= 10000) {
+                recTitle = "التمويل العقاري - بنك الرياض";
+                recDesc = "بما أن راتبك يسمح، خيار التمويل العقاري من بنك الرياض يوفر مرونة في الدفعات ودعم جيد للمنازل.";
+                recIcon = "fa-house";
+            } else if (goal === 'home' && salary < 10000) {
+                recTitle = "برنامج الدعم السكني - التمويل الميسر";
+                recDesc = "ننصحك بالتوجه لبرامج الدعم الحكومي السكني أولاً لأنها توفر هامش ربح مدعوم يتناسب مع فئة دخلك.";
+                recIcon = "fa-house-user";
+            } else if (goal === 'travel') {
+                if(salary > 8000) {
+                    recTitle = "بطاقة السفر بلس - بنك الراجحي";
+                    recDesc = "هذه البطاقة مثالية لك كمسافر حيث توفر أسعار صرف تنافسية لـ 30 عملة ودخول لصالات المطارات.";
+                } else {
+                    recTitle = "بطاقة السفر الاقتصادية المسبقة الدفع";
+                    recDesc = "ننصحك ببطاقة مسبقة الدفع للتحكم بميزانية السفر وتجنب تراكم الديون بفوائد.";
+                }
+                recIcon = "fa-plane-departure";
+            } else if (goal === 'save' || job === 'student') {
+                recTitle = "حساب الادخار بعوائد / حساب الطلاب - الإنماء";
+                recDesc = "أفضل خيار لك لعدم وجود رسوم ولقدرتك على الاستفادة من خصومات أو عوائد تنمي أموالك.";
+                recIcon = "fa-piggy-bank";
+            } else {
+                recTitle = "بطاقة كاش باك - بنك الرياض";
+                recDesc = "للاستخدام اليومي، بطاقة الاسترداد النقدي (الكاش باك) بدون رسوم سنوية ستوفر لك جزءاً من مصروفاتك.";
+                recIcon = "fa-wallet";
+            }
+
+            const resultContainer = document.getElementById('recommendation-result');
+            resultContainer.innerHTML = `
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 mt-1">
+                        <div class="w-12 h-12 bg-green-200 text-green-700 rounded-full flex items-center justify-center text-2xl">
+                            <i class="fa-solid ${recIcon}"></i>
+                        </div>
+                    </div>
+                    <div class="mr-4">
+                        <h4 class="text-xl font-bold text-gray-900 mb-1">التوصية الأفضل لك:</h4>
+                        <p class="text-lg text-primary font-bold mb-2">${recTitle}</p>
+                        <p class="text-gray-700 leading-relaxed">${recDesc}</p>
+                    </div>
+                </div>
+            `;
+            resultContainer.classList.remove('hidden');
+        }
+
+        // تهيئة الصفحة الأولى
+        setCompareTab('cards');
+    </script>
+</body>
+</html>
